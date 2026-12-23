@@ -10,8 +10,6 @@ I build cross-distro package tooling in Rust and bring up **LineageOS 24.0** and
 
 A Rust CLI that translates standard `apt` commands into the native package manager of whatever OS or distro you are on, supporting 40+ backends (`zypper`, `dnf`, `pacman`, `yay`, `apk`, `xbps`, `nix`, `brew`, `pkg`, and more), with 32,000+ Repology-synced package mappings.
 
-![apt-everywhere demo](https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/main/assets/demo.gif)
-
 - **Repository:** [Ducthinh2014123/apt-everywhere](https://github.com/Ducthinh2014123/apt-everywhere)
 - **Web & Portal:** https://apt-everywhere.cc.cd
 - **Distribution:** `crates.io` · openSUSE OBS · Fedora Copr · Ubuntu PPA · Debian Mentors · Nix Flakes · Termux
