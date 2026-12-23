@@ -1,29 +1,50 @@
-# Ducthinh2014123
+# Hi, I'm Ducthinh
 
-Linux device bring-up tinkerer, Rust CLI builder, and multi-distro packager.
+**Platform Engineer · Linux & Android on ARM devices**
 
-## Projects
+I build cross-distro package tooling in Rust and bring up **LineageOS 24.0** and **mainline/distro Linux** (openSUSE, Debian, Ubuntu) on ARM hardware (`SM-T385` / `gta2slte`).
 
-### [apt-everywhere](https://github.com/Ducthinh2014123/apt-everywhere)
-![apt-everywhere running on openSUSE Tumbleweed](https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/main/assets/demo.gif)
+---
 
-A Rust CLI wrapper that translates `apt` commands and 32,500+ Debian/Ubuntu package names to native package managers (`zypper`, `pacman`, `dnf`, `apk`, `xbps`, `nix`, `brew`, `winget`, `pkg`, and more).
+## Featured Project: `apt-everywhere`
 
-- **Portal:** https://apt-everywhere.cc.cd (Cloudflare Pages + Functions + GitHub OAuth)
-- **Packages:** [crates.io](https://crates.io/crates/apt-everywhere) · [openSUSE OBS](https://build.opensuse.org/package/show/home:Ducthinh2014123/apt-everywhere) · [Fedora Copr](https://copr.fedorainfracloud.org/coprs/ducthinh2005/apt-everywhere/) · [Ubuntu PPA](https://launchpad.net/~ducthinh2005/+archive/ubuntu/apt-everywhere) · Nix Flakes
+A Rust CLI that translates standard `apt` commands into the native package manager of whatever OS or distro you are on, supporting 40+ backends (`zypper`, `dnf`, `pacman`, `yay`, `apk`, `xbps`, `nix`, `brew`, `pkg`, and more), with 32,000+ Repology-synced package mappings.
 
-### Mainline Linux on Samsung Galaxy Tab A 8.0 2017 LTE (`SM-T385` / `gta2slte`)
+![apt-everywhere demo](https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/main/assets/demo.gif)
 
-Porting mainline Linux (`7.1.3-msm89x7+` / `msm8917`, Freedreno `FD306A`, PipeWire + ALSA UCM2 `TFA9890`, SM5703 charging, USB NCM) across multiple ARM64 distributions:
+- **Repository:** [Ducthinh2014123/apt-everywhere](https://github.com/Ducthinh2014123/apt-everywhere)
+- **Web & Portal:** https://apt-everywhere.cc.cd
+- **Distribution:** `crates.io` · openSUSE OBS · Fedora Copr · Ubuntu PPA · Debian Mentors · Nix Flakes · Termux
 
-| Distribution | Variants | Repositories |
+![apt-everywhere demo](https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/main/assets/demo.gif)
+
+*`apt install build-essential` on openSUSE Tumbleweed → translated to `sudo zypper in gcc gcc-c++ make`.*
+
+---
+
+## Device Enablement: Samsung Galaxy Tab A 8.0 (`SM-T385` / `gta2slte`)
+
+Multi-OS bring-up across Android and desktop Linux distributions on `msm8937` (`aarch64`):
+
+| Platform / Distro | Scope | Repositories |
 |---|---|---|
-| **Ubuntu 24.04** | Phosh, LXQt, KDE Mobile | [Kernel](https://github.com/Ducthinh2014123/ubuntu_kernel_samsung_msm8937) · [Device](https://github.com/Ducthinh2014123/ubuntu_device_samsung_gta2slte) · [Vendor](https://github.com/Ducthinh2014123/ubuntu_vendor_samsung_gta2slte) · [Patches](https://github.com/Ducthinh2014123/ubuntu_patches_samsung_gta2slte) |
-| **Debian 12 & 13** | GNOME 43 Wayland, XFCE, Headless Server | [Kernel](https://github.com/Ducthinh2014123/debian_kernel_samsung_msm8937) · [Device](https://github.com/Ducthinh2014123/debian_device_samsung_gta2slte) · [Vendor](https://github.com/Ducthinh2014123/debian_vendor_samsung_gta2slte) · [Patches](https://github.com/Ducthinh2014123/debian_patches_samsung_gta2slte) |
-| **openSUSE Tumbleweed** | XFCE | [Kernel](https://github.com/Ducthinh2014123/opensuse_kernel_samsung_msm8937) · [Device](https://github.com/Ducthinh2014123/opensuse_device_samsung_gta2slte) · [Vendor](https://github.com/Ducthinh2014123/opensuse_vendor_samsung_gta2slte) · [Patches](https://github.com/Ducthinh2014123/opensuse_patches_samsung_gta2slte) |
+| **LineageOS 24.0** (Android) | Device bring-up, kernel, audio/A2DP & ROM patches | [Patches](https://github.com/Ducthinh2014123/android_patches_samsung_gta2slte) |
+| **openSUSE** | Kernel, device tree, vendor & patches | [Kernel](https://github.com/Ducthinh2014123/opensuse_kernel_samsung_msm8937) · [Device](https://github.com/Ducthinh2014123/opensuse_device_samsung_gta2slte) · [Vendor](https://github.com/Ducthinh2014123/opensuse_vendor_samsung_gta2slte) · [Patches](https://github.com/Ducthinh2014123/opensuse_patches_samsung_gta2slte) |
+| **Debian** | Kernel, device tree, vendor & patches | [Kernel](https://github.com/Ducthinh2014123/debian_kernel_samsung_msm8937) · [Device](https://github.com/Ducthinh2014123/debian_device_samsung_gta2slte) · [Vendor](https://github.com/Ducthinh2014123/debian_vendor_samsung_gta2slte) · [Patches](https://github.com/Ducthinh2014123/debian_patches_samsung_gta2slte) |
+| **Ubuntu** | Rootfs, hardware integration & device enablement | `SM-T385` (`gta2slte`) |
+
+---
 
 ## Stack
 
-- **Systems & Kernel:** Linux (`msm8917`/`msm8937`), Rust, C, Bash, Python
-- **Packaging & CI:** Debian (`dpkg`/Mentors), openSUSE (`OBS` / `dracut`), Fedora (`Copr`), Ubuntu (`PPA`), Nix (`Flakes`), GitHub Actions
-- **Web & Edge:** Vanilla HTML/CSS/JS, Cloudflare Pages & Functions
+- **Systems & Tooling:** Rust (`clap`, `serde_json`), Bash, Python
+- **Device & Kernel:** Linux kernel (`msm8937`), LineageOS device/vendor trees, systemd, initramfs
+- **Packaging & CI:** `.deb` (`dpkg-buildpackage`, PPA, Debian Mentors), `.rpm` (OBS, Copr), Nix Flakes, Termux, GitHub Actions, Cloudflare Pages Functions
+
+---
+
+## Contact
+
+- GitHub: [@Ducthinh2014123](https://github.com/Ducthinh2014123)
+- Web: https://apt-everywhere.cc.cd
+- Email: `admin@zenne-noitu.me` · `hihihahahaha34.2@gmail.com`
