@@ -5,6 +5,7 @@ Linux device bring-up tinkerer, Rust CLI builder, and multi-distro packager.
 ## Projects
 
 ### [apt-everywhere](https://github.com/Ducthinh2014123/apt-everywhere)
+![apt-everywhere running on openSUSE Tumbleweed](https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/main/assets/demo.gif)
 
 A Rust CLI wrapper that translates `apt` commands and 32,500+ Debian/Ubuntu package names to native package managers (`zypper`, `pacman`, `dnf`, `apk`, `xbps`, `nix`, `brew`, `winget`, `pkg`, and more).
 
